@@ -1,0 +1,6 @@
+warehouses:
+  version: "2.0"
+  message: "Welcome to the Mini-WMS project! This is the production environment for product-related APIs."
+  contactDetails:
+    name: "Kaan Keskin - Developer"
+    email: "kaan@gmail.com"

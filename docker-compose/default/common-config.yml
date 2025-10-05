@@ -1,0 +1,34 @@
+services:
+  base-network:
+    networks:
+      - mini-wms
+
+  base-mysql-network-config:
+    extends:
+      service: base-network
+    image: mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  base-app-config:
+    extends:
+      service: base-network
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+
+  base-ms-config:
+    extends:
+      service: base-app-config
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:8888/
+
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
